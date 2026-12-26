@@ -68,11 +68,23 @@ integrated_df = load_integrated()
 validation_report = load_validation_report()
 has_enrollments = integrated_df is not None and not integrated_df.empty
 
+# Detect active Streamlit theme (light / dark) for adaptive chart colors
+theme_type = getattr(getattr(st, "context", None), "theme", None)
+is_dark = getattr(theme_type, "type", "light") == "dark"
+CHART_COLORS = {
+    "primary": "#60A5FA" if is_dark else "#2563EB",
+    "secondary": "#2DD4BF" if is_dark else "#0F766E",
+    "female": "#F472B6" if is_dark else "#DB2777",
+    "male": "#60A5FA" if is_dark else "#2563EB",
+    "muted": "#475569" if is_dark else "#CBD5E1",
+}
+
 # ---------------------------------------------------------------------------
 # Sidebar filters
 # ---------------------------------------------------------------------------
 with st.sidebar:
     st.header("Filters", anchor=False)
+    st.caption("Switch Light / Dark mode from the top-right menu (⋮ → Settings → Theme).")
     st.caption("Adjust selections to update every chart and KPI.")
 
     populated_groups = [g for g in AGE_LABELS if (users_df["AgeGroup"] == g).any()]
@@ -245,7 +257,7 @@ with tab1:
             age_counts.columns = ["Age", "Learners"]
             age_chart = (
                 alt.Chart(age_counts)
-                .mark_bar(color="#2563EB", cornerRadiusTopLeft=3, cornerRadiusTopRight=3)
+                .mark_bar(color=CHART_COLORS["primary"], cornerRadiusTopLeft=3, cornerRadiusTopRight=3)
                 .encode(
                     x=alt.X("Age:O", title="Age (years)"),
                     y=alt.Y("Learners:Q", title="Number of learners"),
@@ -271,7 +283,10 @@ with tab1:
                     y=alt.Y("Learners:Q", title="Number of learners"),
                     color=alt.Color(
                         "Gender:N",
-                        scale=alt.Scale(domain=["Female", "Male"], range=["#DB2777", "#2563EB"]),
+                        scale=alt.Scale(
+                            domain=["Female", "Male"],
+                            range=[CHART_COLORS["female"], CHART_COLORS["male"]],
+                        ),
                         legend=None,
                     ),
                     tooltip=["Gender", "Learners", "Share (%)"],
@@ -318,8 +333,8 @@ with tab2:
                 y=alt.Y("Learners:Q", title="Number of learners"),
                 color=alt.condition(
                     alt.datum.Learners > 0,
-                    alt.value("#2563EB"),
-                    alt.value("#CBD5E1"),
+                    alt.value(CHART_COLORS["primary"]),
+                    alt.value(CHART_COLORS["muted"]),
                 ),
                 tooltip=["AgeGroup", "Learners", "Percentage"],
             )
@@ -342,7 +357,7 @@ with tab2:
             ea_df.columns = ["AgeGroup", "Enrollments"]
             st.altair_chart(
                 alt.Chart(ea_df)
-                .mark_bar(color="#0F766E")
+                .mark_bar(color=CHART_COLORS["secondary"])
                 .encode(
                     x=alt.X("AgeGroup:N", sort=AGE_LABELS, title="Age group"),
                     y=alt.Y("Enrollments:Q", title="Enrollments"),
@@ -378,7 +393,10 @@ with tab3:
                     y=alt.Y("Learners:Q", title="Number of learners"),
                     color=alt.Color(
                         "Gender:N",
-                        scale=alt.Scale(domain=["Female", "Male"], range=["#DB2777", "#2563EB"]),
+                        scale=alt.Scale(
+                            domain=["Female", "Male"],
+                            range=[CHART_COLORS["female"], CHART_COLORS["male"]],
+                        ),
                     ),
                     tooltip=["AgeGroup", "Gender", "Learners"],
                 )
@@ -397,7 +415,10 @@ with tab3:
                     y=alt.Y("Age:Q", title="Age (years)", scale=alt.Scale(zero=False)),
                     color=alt.Color(
                         "Gender:N",
-                        scale=alt.Scale(domain=["Female", "Male"], range=["#DB2777", "#2563EB"]),
+                        scale=alt.Scale(
+                            domain=["Female", "Male"],
+                            range=[CHART_COLORS["female"], CHART_COLORS["male"]],
+                        ),
                         legend=None,
                     ),
                 )
@@ -438,7 +459,7 @@ with tab4:
             st.subheader("Enrollments by course category", anchor=False)
             st.altair_chart(
                 alt.Chart(cat_df)
-                .mark_bar(color="#2563EB")
+                .mark_bar(color=CHART_COLORS["primary"])
                 .encode(
                     x=alt.X("Enrollments:Q", title="Enrollments"),
                     y=alt.Y("CourseCategory:N", sort="-x", title="Course category"),
@@ -489,7 +510,7 @@ with tab5:
                 dom_df["Share (%)"] = (dom_df["Learners"] / total_learners * 100).round(2)
                 dom_chart = (
                     alt.Chart(dom_df)
-                    .mark_bar(color="#0F766E", cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
+                    .mark_bar(color=CHART_COLORS["secondary"], cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
                     .encode(
                         x=alt.X("Learners:Q", title="Number of learners"),
                         y=alt.Y("EmailDomain:N", sort="-x", title="Email domain"),
