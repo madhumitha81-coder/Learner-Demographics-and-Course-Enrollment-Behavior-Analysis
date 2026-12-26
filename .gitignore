@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# Streamlit secrets (never commit credentials)
+.streamlit/secrets.toml
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+
+# Optional: protect raw dataset files containing personal emails if sharing publicly
+# Uncomment the line below before pushing to a public repo if you do not want raw PII in Git:
+# EduPro Oneline Platform.csv

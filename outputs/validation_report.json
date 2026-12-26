@@ -1,0 +1,77 @@
+{
+  "discovered_sources": {
+    "users": "EduPro Oneline Platform.csv"
+  },
+  "missing_expected_datasets": [
+    "courses",
+    "transactions"
+  ],
+  "users": {
+    "raw_rows": 3000,
+    "cleaned_rows": 3000,
+    "rows_removed": 0,
+    "raw_columns": [
+      "UserID",
+      "UserName",
+      "Age",
+      "Gender",
+      "Email"
+    ],
+    "cleaned_columns": [
+      "UserID",
+      "UserName",
+      "Age",
+      "Gender",
+      "EmailDomain",
+      "AgeGroup"
+    ],
+    "raw_dtypes": {
+      "UserID": "str",
+      "UserName": "str",
+      "Age": "int64",
+      "Gender": "str",
+      "Email": "str"
+    },
+    "missing_values_before": {
+      "UserID": 0,
+      "UserName": 0,
+      "Age": 0,
+      "Gender": 0,
+      "Email": 0
+    },
+    "missing_values_after": {
+      "UserID": 0,
+      "UserName": 0,
+      "Age": 0,
+      "Gender": 0,
+      "EmailDomain": 0,
+      "AgeGroup": 0
+    },
+    "exact_duplicate_rows_before": 0,
+    "duplicate_user_ids_before": 0,
+    "whitespace_values_trimmed": 0,
+    "userid_pattern_valid_count": 3000,
+    "userid_min": "U00001",
+    "userid_max": "U03000",
+    "invalid_age_count": 0,
+    "email_column_present_in_raw": true,
+    "valid_email_format_count": 3000,
+    "email_dropped_for_privacy": true,
+    "cleaning_decisions": [
+      "Retained all 3,000 valid learner rows; zero rows required deletion.",
+      "Validated UserID uniqueness and format (^U\\d{5}$).",
+      "Validated Age as integer within realistic bounds (1\u2013100 years).",
+      "Standardized Gender labels to title case and checked for unexpected categories.",
+      "Extracted EmailDomain for aggregate analysis and dropped raw Email column to protect PII.",
+      "Created ordered AgeGroup bins: Under 18, 18\u201325, 26\u201335, 36\u201345, 46+."
+    ]
+  },
+  "generated_charts": [
+    "01_age_distribution_histogram.png",
+    "02_gender_distribution.png",
+    "03_age_group_distribution.png",
+    "04_age_group_vs_gender.png",
+    "05_age_by_gender_boxplot.png",
+    "06_email_domain_distribution.png"
+  ]
+}

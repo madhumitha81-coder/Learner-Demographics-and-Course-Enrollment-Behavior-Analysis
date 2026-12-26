@@ -1,0 +1,52 @@
+{
+  "total_registered_learners": 3000,
+  "age_statistics": {
+    "min": 15,
+    "max": 35,
+    "mean": 24.97,
+    "median": 25.0,
+    "mode": [
+      19
+    ],
+    "std": 6.05,
+    "q1": 20.0,
+    "q3": 30.0,
+    "iqr": 10.0,
+    "skewness": -0.02,
+    "kurtosis": -1.2098
+  },
+  "gender_participation_ratio": {
+    "female_count": 1520,
+    "male_count": 1480,
+    "female_pct": 50.67,
+    "male_pct": 49.33,
+    "female_to_male_ratio": 1.027,
+    "male_to_female_ratio": 0.9737
+  },
+  "age_group_counts": {
+    "Under 18": 433,
+    "18\u201325": 1121,
+    "26\u201335": 1446,
+    "36\u201345": 0,
+    "46+": 0
+  },
+  "age_group_percentages": {
+    "Under 18": 14.43,
+    "18\u201325": 37.37,
+    "26\u201335": 48.2,
+    "36\u201345": 0.0,
+    "46+": 0.0
+  },
+  "enrollment_kpis_status": "Pending Courses and Transactions datasets",
+  "total_enrollments": null,
+  "enrollments_by_age_group": null,
+  "category_popularity_index": null,
+  "level_preference_distribution": null,
+  "sources": {
+    "users": "EduPro Oneline Platform.csv"
+  },
+  "missing_expected_datasets": [
+    "courses",
+    "transactions"
+  ]
+}
